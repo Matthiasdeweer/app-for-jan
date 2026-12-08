@@ -55,16 +55,6 @@ AS $$
   );
 $$;
 
-CREATE OR REPLACE FUNCTION public.current_cook_id(p_uid uuid DEFAULT auth.uid())
-RETURNS uuid
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path = public
-AS $$
-  SELECT id FROM public.cooks WHERE profile_id = p_uid LIMIT 1;
-$$;
-
 -- Cooks (contains private_address & verification docs — protected by RLS)
 CREATE TABLE IF NOT EXISTS public.cooks (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -107,6 +97,16 @@ CREATE TRIGGER trg_cooks_updated_at
 
 CREATE INDEX IF NOT EXISTS idx_cooks_verification_status ON public.cooks(verification_status);
 CREATE INDEX IF NOT EXISTS idx_cooks_neighbourhood ON public.cooks(neighbourhood);
+
+CREATE OR REPLACE FUNCTION public.current_cook_id(p_uid uuid DEFAULT auth.uid())
+RETURNS uuid
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT id FROM public.cooks WHERE profile_id = p_uid LIMIT 1;
+$$;
 
 -- Public-safe view of cooks (omits private_address, admin_notes, checklist_json)
 CREATE OR REPLACE VIEW public.public_cooks AS
