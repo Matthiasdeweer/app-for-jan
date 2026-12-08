@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="44dp"
+    android:viewportWidth="120"
+    android:viewportHeight="44">
+    <!-- K -->
+    <path
+        android:fillColor="#424B35"
+        android:pathData="M8,10 H14 V38 H8 Z M14,24 L27,10 H34 L20,24 L35,38 H27 Z" />
+    <!-- i stem (lowercase) -->
+    <path
+        android:fillColor="#424B35"
+        android:pathData="M41,20 H47 V38 H41 Z" />
+    <!-- Orange 4-point star above lowercase i -->
+    <path
+        android:fillColor="#FF914D"
+        android:pathData="M44,4 C44.7,9.8 47.2,12.3 53,13 C47.2,13.7 44.7,16.2 44,22 C43.3,16.2 40.8,13.7 35,13 C40.8,12.3 43.3,9.8 44,4 Z" />
+    <!-- N -->
+    <path
+        android:fillColor="#424B35"
+        android:pathData="M56,10 H62 L76,29 V10 H82 V38 H76 L62,19 V38 H56 Z" />
+    <!-- D -->
+    <path
+        android:fillColor="#424B35"
+        android:pathData="M90,10 H102 C111,10 116,15.5 116,24 C116,32.5 111,38 102,38 H90 Z M96,15 V33 H101.5 C107.2,33 110,29.5 110,24 C110,18.5 107.2,15 101.5,15 Z" />
+</vector>

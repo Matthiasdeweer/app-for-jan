@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kind-cream: #F0ECE4;
+  --kind-beige: #E7E1D5;
+  --kind-offwhite: #FFFDF8;
+  --kind-olive: #424B35;
+  --kind-olive-secondary: #5D6750;
+  --kind-olive-muted: #6F7563;
+  --kind-orange: #FF914D;
+  --kind-orange-hover: #E8772F;
+  --kind-lime: #B4FF54;
+  --kind-yellow: #F5DF79;
+}
+
+html,
+body {
+  background-color: #F0ECE4;
+  color: #424B35;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, .font-editorial {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* iOS Safari zoom prevention: minimum 16px on all form controls */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Safe-area bottom padding for iOS standalone PWA */
+.pb-safe {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Touch targets & accessible focus */
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid #424B35;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
